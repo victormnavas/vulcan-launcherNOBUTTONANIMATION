@@ -1036,9 +1036,9 @@ class HomeMenus(private val a: MainActivity) {
                 }
 
                 override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    if (errorCode != android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED &&
-                        errorCode != android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_NEGATIVE_BUTTON
-                    ) a.toast(R.string.hidden_auth_error)
+                    if (errorCode != android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) {
+                        a.toast(R.string.hidden_auth_error)
+                    }
                 }
             },
         )

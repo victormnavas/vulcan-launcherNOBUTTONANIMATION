@@ -52,17 +52,17 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0-beta
-          name: Vulcan Launcher No Button Animation v0.1.0 Beta
+          tag_name: v0.2.0-beta
+          name: Vulcan Launcher No Button Animation v0.2.0 Beta
           target_commitish: main
           prerelease: true
           generate_release_notes: true
           body: |
-            First public beta of the no-button-animation build.
+            Second beta: authenticated hidden applications gesture action.
 
             - Press/release scaling feedback on icons is disabled.
             - Optimized Android release build.
-            - APK size verified from the previous successful build: 883,907 bytes (about 864 KiB).
+            - Adds the authenticated “Aplicaciones ocultas” gesture action.
 
             **Installation note:** This beta is signed with the GitHub Actions debug key and uses a separate application ID. It installs alongside the original launcher and cannot update or replace an installation signed with the original developer key.
           files: app/build/outputs/apk/release/app-release.apk

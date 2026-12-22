@@ -669,16 +669,11 @@ class IconView(
         super.onMeasure(widthSpec, heightSpec)
     }
 
-    /** Launcher3's press feedback: the icon grows to 1.1× while held, so a long-press visibly lifts it. */
+    /** Press feedback disabled: keep icons at their natural scale without press or release animation. */
     override fun dispatchSetPressed(pressed: Boolean) {
         super.dispatchSetPressed(pressed)
-        val s = if (pressed) 1.1f else 1f
-        image
-            .animate()
-            .scaleX(s)
-            .scaleY(s)
-            .setDuration(200)
-            .setInterpolator(android.view.animation.DecelerateInterpolator())
-            .start()
+        image.animate().cancel()
+        image.scaleX = 1f
+        image.scaleY = 1f
     }
 }

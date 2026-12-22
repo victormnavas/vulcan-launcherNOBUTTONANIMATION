@@ -3,9 +3,9 @@ name: Build optimized APKs
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/hidden-apps-auth]
     paths:
-      - "app/build.gradle.kts"
+      - "app/**"
       - ".github/workflows/build-apk.yml"
 
 permissions:
@@ -49,7 +49,7 @@ jobs:
           retention-days: 14
 
       - name: Publish GitHub prerelease
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v0.1.0-beta

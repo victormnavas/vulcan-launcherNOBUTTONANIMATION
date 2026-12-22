@@ -4,7 +4,7 @@ name: Build optimized APKs
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/hidden-apps-auth, fix/hidden-apps-gesture-crash]
+    branches: [main, feature/hidden-apps-auth, fix/hidden-apps-gesture-crash, fix/hidden-apps-auth-fallback]
     paths:
       - "app/**"
       - ".github/workflows/build-apk.yml"

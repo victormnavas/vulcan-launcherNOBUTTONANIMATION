@@ -1004,7 +1004,8 @@ val SECTIONS: Map<String, List<Pair<Int, List<String>>>> =
                     ),
                 R.string.sec_widgets_status to
                     listOf(
-                        "widgetRadius+widgetPadding+widgetOverlap+widgetStackDirection",
+                        "widgetRadius+widgetPadding+widgetOverlap",
+                        "widgetStackDirection",
                         "glanceStyle",
                         "statusBar+darkStatusIcons+hideClock",
                     ),

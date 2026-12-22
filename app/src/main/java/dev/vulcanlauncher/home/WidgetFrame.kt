@@ -77,9 +77,10 @@ open class WidgetFrame(context: Context) : FrameLayout(context) {
 }
 
 /**
- * Widgets stacked in one spot: one shows, and a sideways swipe brings the next, wrapping round. Up and down stay with
- * the widget (a scrolling list) and the home screen. [shown] starts showing; [onFlip] gets the index now shown. [dot]:
- * the dots' colour.
+ * Widgets stacked in one spot: one shows, and a swipe along the configured axis brings the next, wrapping round.
+ * Horizontal mode leaves vertical scrolling to the widget and home screen. Vertical mode uses vertical swipes to
+ * change widgets, so it takes priority over a widget's own vertical scrolling. [shown] starts showing; [onFlip] gets
+ * the index now shown. [dot] is the page-indicator colour.
  */
 class WidgetStack(
     context: Context,

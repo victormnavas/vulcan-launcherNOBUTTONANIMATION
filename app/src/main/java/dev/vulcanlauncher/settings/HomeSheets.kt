@@ -2624,7 +2624,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                 )
 
                             override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-                                setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), (104 * dp).roundToInt())
+                                setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), (136 * dp).roundToInt())
                             }
 
                             override fun onDraw(canvas: Canvas) {
@@ -2637,7 +2637,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                 val extraY = (padY / 16f) * 14 * dp
                                 val labelH = if (dockLabels) labelPaint.textSize + 2.5f * dp else 0f
                                 val barH = 50 * dp + labelH + extraY
-                                val top = (h - barH) / 2f + (if (dockPages > 1) 4 * dp else 0f)
+                                val top = (h - barH) / 2f + (if (dockPages > 1) 4 * dp else 0f) + dockPosition * dp
                                 rect.set(sidePad, top, w - sidePad, top + barH)
                                 drawDockBar(canvas, rect, bg, bgColor, bgAlpha, bgShadow, p)
 
@@ -2802,6 +2802,8 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                         ) { i, valView ->
                                             dockPosition = i.coerceIn(0, 32)
                                             valView.text = "$dockPosition dp"
+                                            // Redraw continuously so the preview follows the slider immediately.
+                                            preview.invalidate()
                                         },
                                     ),
                                 ),

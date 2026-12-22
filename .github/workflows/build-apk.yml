@@ -43,16 +43,16 @@ jobs:
 
       - name: Name final APK and write SHA-256 checksum
         run: |
-          cp app/build/outputs/apk/release/app-release.apk vulcan-sin-rebote-apps-ocultas-v1.1.0.apk
-          sha256sum vulcan-sin-rebote-apps-ocultas-v1.1.0.apk > vulcan-sin-rebote-apps-ocultas-v1.1.0.apk.sha256
+          cp app/build/outputs/apk/release/app-release.apk vulcan-sin-rebote-apps-ocultas-v1.1.1.apk
+          sha256sum vulcan-sin-rebote-apps-ocultas-v1.1.1.apk > vulcan-sin-rebote-apps-ocultas-v1.1.1.apk.sha256
 
       - name: Upload final APK and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: vulcan-sin-rebote-apps-ocultas-v1.1.0
+          name: vulcan-sin-rebote-apps-ocultas-v1.1.1
           path: |
-            vulcan-sin-rebote-apps-ocultas-v1.1.0.apk
-            vulcan-sin-rebote-apps-ocultas-v1.1.0.apk.sha256
+            vulcan-sin-rebote-apps-ocultas-v1.1.1.apk
+            vulcan-sin-rebote-apps-ocultas-v1.1.1.apk.sha256
           if-no-files-found: error
           retention-days: 14
 
@@ -60,14 +60,14 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: Vulcan Launcher Sin Rebote + Aplicaciones Ocultas v1.1.0
+          tag_name: v1.1.1
+          name: Vulcan Launcher Sin Rebote + Aplicaciones Ocultas v1.1.1
           target_commitish: main
           prerelease: false
           make_latest: true
           generate_release_notes: true
           body: |
-            # Vulcan Launcher — Edición personal v1.1.0
+            # Vulcan Launcher — Edición personal v1.1.1
 
             Versión estable de este fork personal, basada en Vulcan Launcher.
 
@@ -85,5 +85,5 @@ jobs:
 
             Se adjunta el APK final y su suma SHA-256.
           files: |
-            vulcan-sin-rebote-apps-ocultas-v1.1.0.apk
-            vulcan-sin-rebote-apps-ocultas-v1.1.0.apk.sha256
+            vulcan-sin-rebote-apps-ocultas-v1.1.1.apk
+            vulcan-sin-rebote-apps-ocultas-v1.1.1.apk.sha256

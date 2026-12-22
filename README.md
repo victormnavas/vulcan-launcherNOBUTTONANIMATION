@@ -4,15 +4,15 @@
 
 # Vulcan Launcher — Edición personal
 
-**SIN ANIMACIÓN AL PULSAR ICONOS · APLICACIONES OCULTAS CON AUTENTICACIÓN BIOMÉTRICA**
+**SIN REBOTE AL PULSAR ICONOS · APLICACIONES OCULTAS CON BIOMETRÍA · PILAS INTELIGENTES DE WIDGETS VERTICALES Y HORIZONTALES**
 
-Fork personal de Vulcan Launcher. Esta edición conserva la base ligera del proyecto original e incorpora dos cambios propios, probados en un Redmi Note 13 con HyperOS:
+Fork personal de Vulcan Launcher. Esta edición conserva la base ligera del proyecto original e incorpora tres mejoras propias, probadas en un Redmi Note 13 con HyperOS:
 
 [![Versión estable](https://img.shields.io/github/v/release/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION?label=versi%C3%B3n%20estable&color=2f855a)](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest)
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-595752)](LICENSE)
 
-<a href="https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.0.0.apk"><img src="https://img.shields.io/badge/DESCARGAR%20APK%20ESTABLE-v1.0.0-2f855a?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK estable"></a>
+<a href="https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.2.0.apk"><img src="https://img.shields.io/badge/DESCARGAR%20APK%20ESTABLE-v1.2.0-2f855a?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK estable"></a>
 
 </div>
 
@@ -32,6 +32,17 @@ Se añadió la acción de gesto **«Aplicaciones ocultas»**. Al ejecutarla, And
 
 La función no guarda ni recibe la huella, el PIN ni el patrón: la comprobación la realiza el propio sistema Android.
 
+### 3. Pilas inteligentes de widgets en horizontal o vertical
+
+Ahora puedes agrupar varios widgets en el mismo espacio y elegir desde los ajustes de la pantalla de inicio cómo recorrerlos:
+
+- **Horizontal:** cambia de widget con un gesto lateral.
+- **Vertical:** cambia de widget deslizando hacia arriba o abajo, al estilo de las pilas inteligentes (Smart Stack) del iPhone.
+- Transición superpuesta, rápida y contenida dentro del área de la pila: el widget entrante aparece en el mismo espacio, sin desplazarse desde fuera ni cubrir los iconos vecinos.
+- Indicador de posición y compatibilidad con las acciones de accesibilidad.
+
+La dirección se configura en **Ajustes → Pantalla de inicio → Widgets → Dirección de las pilas de widgets**. El modo horizontal se conserva como valor predeterminado para respetar los diseños existentes.
+
 ## Funciones heredadas de Vulcan
 
 - Launcher ligero, con cuadrícula configurable, páginas, widgets y dock.
@@ -44,7 +55,7 @@ La función no guarda ni recibe la huella, el PIN ni el patrón: la comprobació
 
 ## Descargar e instalar
 
-**[Descargar Vulcan Launcher — Sin Rebote + Aplicaciones Ocultas v1.0.0](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.0.0.apk)**
+**[Descargar Vulcan Launcher — Sin Rebote + Aplicaciones Ocultas v1.2.0](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.2.0.apk)**
 
 El APK de este fork utiliza un identificador de aplicación independiente del Vulcan original, por lo que puede convivir con él. Para actualizar esta edición en el futuro, instala una APK firmada con la misma clave que esta versión. No desinstales la versión que ya tienes funcionando antes de comprobar la firma de una actualización.
 

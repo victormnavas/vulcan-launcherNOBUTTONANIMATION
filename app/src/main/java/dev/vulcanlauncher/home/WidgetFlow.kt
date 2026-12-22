@@ -249,7 +249,13 @@ class WidgetFlow(private val a: MainActivity) {
             }
         if (shown.size < 2) return shown.firstOrNull()?.second
         val start = shown.indexOfFirst { it.first == shownWidget(item) }.coerceAtLeast(0)
-        return WidgetStack(a, shown.map { it.second }, start, a.looks.color("labelColor")) {
+        return WidgetStack(
+            a,
+            shown.map { it.second },
+            start,
+            a.looks.color("labelColor"),
+            vertical = a.looks.str("widgetStackDirection") == "vertical",
+        ) {
             stackShown[item.widgetId] = item.widgetIds.indexOf(shown[it].first)
         }
     }

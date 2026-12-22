@@ -77,49 +77,81 @@ open class WidgetFrame(context: Context) : FrameLayout(context) {
 }
 
 /**
- * Widgets stacked in one spot: one shows, and a sideways swipe brings the next, wrapping round. Up and down stay with
- * the widget (a scrolling list) and the home screen. [shown] starts showing; [onFlip] gets the index now shown. [dot]:
- * the dots' colour.
+ * Widgets stacked in one spot: one shows, and a swipe along the configured axis brings the next, wrapping round.
+ * Horizontal mode leaves vertical scrolling to the widget and home screen. Vertical mode uses vertical swipes to
+ * change widgets, so it takes priority over a widget's own vertical scrolling. [shown] starts showing; [onFlip] gets
+ * the index now shown. [dot] is the page-indicator colour.
  */
 class WidgetStack(
     context: Context,
     private val frames: List<View>,
     private var shown: Int,
     private val dot: Int,
+    private val vertical: Boolean,
     private val onFlip: (Int) -> Unit,
 ) : WidgetFrame(context) {
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
     private val dp = resources.displayMetrics.density
-    // The page indicator's shadow: the dots sit on the wallpaper, so they need it to read on a light one.
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { setShadowLayer(2 * dp, 0f, 0.75f * dp, 0x4D000000) }
     private var startX = 0f
     private var startY = 0f
     private var dragging = false
     private var anim: ValueAnimator? = null
 
+    /**
+     * A vertical stack is itself scrollable in both directions (it wraps around). HomeRoot checks this before
+     * claiming a vertical home gesture, so swipes that begin on this stack belong to the widgets, not to actions
+     * such as lock-screen or notification shade. Outside the stack, home gestures remain unchanged.
+     */
+    override fun canScrollVertically(direction: Int): Boolean = vertical && frames.size > 1
+
     init {
         frames.forEachIndexed { i, f ->
             (f.parent as? ViewGroup)?.removeView(f)
-            // A cached frame may still hold home's drag listener from when it stood alone; the stack takes the
-            // long-press.
             f.setOnLongClickListener(null)
             f.isLongClickable = false
             f.translationX = 0f
+            f.translationY = 0f
             f.visibility = if (i == shown) VISIBLE else INVISIBLE
             addView(f, LayoutParams(-1, -1))
         }
         setWillNotDraw(false)
     }
 
-    /** How far the shown widget is pulled sideways; the neighbour it reveals follows it in. */
+    /** The active page follows the finger along the configured stack axis. */
     private var offset = 0f
         set(v) {
             field = v
             val n = frames.size
             val next = if (v < 0) (shown + 1) % n else (shown - 1 + n) % n
+            val extent = (if (vertical) height else width).coerceAtLeast(1)
+            // Keep both widgets inside the stack's viewport. The incoming widget is revealed in place,
+            // like a Smart Stack, instead of travelling across the home screen from beyond an edge.
+            val progress = (abs(v) / extent.toFloat()).coerceIn(0f, 1f)
+            val direction = if (v < 0) 1f else -1f
+            val sharedShift = v * 0.12f
+            val depth = 14f * dp * (1f - progress) * direction
             frames.forEachIndexed { i, f ->
-                f.translationX = if (i == shown) v else v + if (v < 0) width else -width
-                f.visibility = if (i == shown || i == next && v != 0f) VISIBLE else INVISIBLE
+                if (i == shown) {
+                    if (vertical) f.translationY = sharedShift else f.translationX = sharedShift
+                    f.alpha = 1f - progress * 0.08f
+                    f.scaleX = 1f - progress * 0.025f
+                    f.scaleY = 1f - progress * 0.025f
+                    f.visibility = VISIBLE
+                } else if (i == next && v != 0f) {
+                    if (vertical) f.translationY = sharedShift + depth else f.translationX = sharedShift + depth
+                    f.alpha = 0.92f + progress * 0.08f
+                    f.scaleX = 0.975f + progress * 0.025f
+                    f.scaleY = 0.975f + progress * 0.025f
+                    f.visibility = VISIBLE
+                } else {
+                    f.translationX = 0f
+                    f.translationY = 0f
+                    f.alpha = 1f
+                    f.scaleX = 1f
+                    f.scaleY = 1f
+                    f.visibility = INVISIBLE
+                }
             }
         }
 
@@ -133,21 +165,23 @@ class WidgetStack(
             }
             MotionEvent.ACTION_MOVE -> {
                 val dx = ev.x - startX
-                if (!dragging && abs(dx) > touchSlop && abs(dx) > abs(ev.y - startY)) {
+                val dy = ev.y - startY
+                val primary = if (vertical) dy else dx
+                val cross = if (vertical) dx else dy
+                if (!dragging && abs(primary) > touchSlop && abs(primary) > abs(cross)) {
                     dragging = true
-                    startX += if (dx > 0) touchSlop else -touchSlop // without jumping the slop it took to decide
+                    if (vertical) startY += if (primary > 0) touchSlop else -touchSlop
+                    else startX += if (primary > 0) touchSlop else -touchSlop
                     parent?.requestDisallowInterceptTouchEvent(true)
                 }
-                if (dragging) offset = ev.x - startX
+                if (dragging) offset = if (vertical) ev.y - startY else ev.x - startX
             }
             MotionEvent.ACTION_UP,
             MotionEvent.ACTION_CANCEL ->
                 if (dragging) {
                     dragging = false
-                    // A quick flick sends few moves: where it let go counts, and a short flick flips as a long drag
-                    // does.
                     val up = ev.actionMasked == MotionEvent.ACTION_UP
-                    if (up) offset = ev.x - startX
+                    if (up) offset = if (vertical) ev.y - startY else ev.x - startX
                     settle(up, flick = up && ev.eventTime - ev.downTime < 250)
                     return true
                 }
@@ -157,17 +191,12 @@ class WidgetStack(
 
     override fun onInterceptTouchEvent(ev: MotionEvent) = track(ev) || super.onInterceptTouchEvent(ev)
 
-    // DOWN on a part of the widget no child takes lands here: taken, so a sideways swipe from there still flips. Taps
-    // belong to the widget's own views; TalkBack flips with the scroll actions below.
     @android.annotation.SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(ev: MotionEvent): Boolean {
         track(ev)
         return true
     }
 
-    /**
-     * Shows widget [to] at once (TalkBack's scroll actions, which its touch exploration needs instead of the swipe).
-     */
     private fun flipTo(to: Int) {
         anim?.end()
         shown = (to + frames.size) % frames.size
@@ -177,7 +206,8 @@ class WidgetStack(
         announceForAccessibility(context.getString(R.string.page_of, shown + 1, frames.size))
     }
 
-    override fun getAccessibilityClassName(): CharSequence = android.widget.HorizontalScrollView::class.java.name
+    override fun getAccessibilityClassName(): CharSequence =
+        (if (vertical) android.widget.ScrollView::class.java else android.widget.HorizontalScrollView::class.java).name
 
     override fun onInitializeAccessibilityNodeInfo(info: android.view.accessibility.AccessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(info)
@@ -199,14 +229,14 @@ class WidgetStack(
             else -> super.performAccessibilityAction(action, args)
         }
 
-    /** A fifth of the width, or a [flick], flips to the neighbour; less springs back. */
     private fun settle(released: Boolean, flick: Boolean) {
         val dir = if (offset < 0) 1 else -1
-        val flip = released && offset != 0f && (flick || abs(offset) > width / 5f)
+        val extent = if (vertical) height else width
+        val flip = released && offset != 0f && (flick || abs(offset) > extent / 5f)
         anim?.cancel()
         anim =
-            ValueAnimator.ofFloat(offset, if (flip) -dir * width.toFloat() else 0f).apply {
-                duration = 200
+            ValueAnimator.ofFloat(offset, if (flip) -dir * extent.toFloat() else 0f).apply {
+                duration = 120
                 addUpdateListener { offset = it.animatedValue as Float }
                 addListener(
                     object : AnimatorListenerAdapter() {
@@ -232,13 +262,25 @@ class WidgetStack(
     }
 
     override fun dispatchDraw(canvas: Canvas) {
+        // Never let translated widget content paint over neighbouring home-screen icons.
+        val save = canvas.save()
+        canvas.clipRect(0, 0, width, height)
         super.dispatchDraw(canvas)
+        canvas.restoreToCount(save)
         val r = 3 * dp
         val gap = 10 * dp
-        val x0 = width / 2f - (frames.size - 1) * gap / 2
-        for (i in frames.indices) {
-            paint.color = if (i == shown) dot else dot and 0xFFFFFF or 0x66000000
-            canvas.drawCircle(x0 + i * gap, height - r - 2 * dp, r, paint)
+        if (vertical) {
+            val y0 = height / 2f - (frames.size - 1) * gap / 2
+            for (i in frames.indices) {
+                paint.color = if (i == shown) dot else dot and 0xFFFFFF or 0x66000000
+                canvas.drawCircle(width - r - 2 * dp, y0 + i * gap, r, paint)
+            }
+        } else {
+            val x0 = width / 2f - (frames.size - 1) * gap / 2
+            for (i in frames.indices) {
+                paint.color = if (i == shown) dot else dot and 0xFFFFFF or 0x66000000
+                canvas.drawCircle(x0 + i * gap, height - r - 2 * dp, r, paint)
+            }
         }
     }
 }

@@ -268,6 +268,17 @@ class TouchTest {
     }
 
     @Test
+    fun aWrappingVerticalWidgetStackKeepsBothSwipeDirectionsFromHomeGestures() {
+        home.scrolls = { true } // the vertical stack wraps, so it can take either direction
+        assertNull(swipe(500f, 900f, 0f, -500f))
+        assertEquals(emptyList<String>(), home.did)
+
+        t += 1000
+        assertNull(swipe(500f, 900f, 0f, 500f))
+        assertEquals(emptyList<String>(), home.did)
+    }
+
+    @Test
     fun issue50_aWidgetListAtItsEndGivesTheSwipeToHome() {
         home.scrolls = { it == 1 } // can scroll down only: a swipe down is home's
         assertEquals("home gestures", swipe(500f, 900f, 0f, 400f))

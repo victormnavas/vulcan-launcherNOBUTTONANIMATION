@@ -50,6 +50,9 @@
     <string name="set_lockLayout">Bloquear diseño</string>
     <string name="set_widgetOverlap">Superponer widgets al colocarlos</string>
     <string name="set_widgetRadius">Radio de esquina de los widgets</string>
+    <string name="set_widgetStackDirection">Dirección de las pilas de widgets</string>
+    <string name="widgetStack_horizontal">Horizontal</string>
+    <string name="widgetStack_vertical">Vertical</string>
     <string name="set_autoAdd">Añadir iconos de aplicaciones nuevas al inicio</string>
     <string name="set_hideClock">Ocultar reloj de la barra de estado</string>
     <string name="set_hideClock_info">En la pantalla de inicio. Requiere un permiso que se concede una sola vez desde un ordenador</string>

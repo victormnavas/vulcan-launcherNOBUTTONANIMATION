@@ -51,7 +51,8 @@
             "glanceStyle",
             "widgetRadius",
             "widgetPadding",
-            "widgetOverlap"
+            "widgetOverlap",
+            "widgetStackDirection"
           ],
           "title": "Widgets & clock"
         },
@@ -3887,6 +3888,19 @@
           ],
           "description": "Home screen. Values: on (On), off (Off).",
           "title": "Widget overlap when placing"
+        },
+        "widgetStackDirection": {
+          "default": "horizontal",
+          "x-names": {
+            "horizontal": "Horizontal",
+            "vertical": "Vertical"
+          },
+          "description": "Home screen. Values: horizontal (Horizontal), vertical (Vertical).",
+          "title": "Widget stack direction",
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
         },
         "nightMode": {
           "default": "system",

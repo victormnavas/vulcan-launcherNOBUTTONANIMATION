@@ -469,6 +469,14 @@ val LOOKS =
         ),
         onOff(HOME, "lockLayout", R.string.set_lockLayout, false),
         onOff(HOME, "widgetOverlap", R.string.set_widgetOverlap, false),
+        Choice(
+            HOME,
+            "widgetStackDirection",
+            R.string.set_widgetStackDirection,
+            "horizontal",
+            listOf("horizontal", "vertical"),
+            listOf(R.string.widgetStack_horizontal, R.string.widgetStack_vertical),
+        ),
         // 0: the widget keeps its own corners.
         Choice(
             HOME,
@@ -997,6 +1005,7 @@ val SECTIONS: Map<String, List<Pair<Int, List<String>>>> =
                 R.string.sec_widgets_status to
                     listOf(
                         "widgetRadius+widgetPadding+widgetOverlap",
+                        "widgetStackDirection",
                         "glanceStyle",
                         "statusBar+darkStatusIcons+hideClock",
                     ),

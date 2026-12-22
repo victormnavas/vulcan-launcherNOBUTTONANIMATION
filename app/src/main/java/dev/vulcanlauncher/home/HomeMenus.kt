@@ -1018,14 +1018,14 @@ class HomeMenus(private val a: MainActivity) {
             return
         }
 
-        // Keep the platform prompt isolated: OEM biometric services can reject a prompt configuration at runtime.
+        // Try the system biometric prompt first. Some OEM builds reject it before showing any UI;
+        // in that case, fall back to Android's own secure lock-screen confirmation.
         try {
             val prompt =
                 android.hardware.biometrics.BiometricPrompt.Builder(a)
                     .setTitle(a.getString(R.string.hidden_auth_title))
                     .setSubtitle(a.getString(R.string.hidden_auth_subtitle))
                     .apply {
-                        // Framework API: offers biometrics and the device's secure lock credential without a library.
                         @Suppress("DEPRECATION")
                         setDeviceCredentialAllowed(true)
                     }
@@ -1042,13 +1042,39 @@ class HomeMenus(private val a: MainActivity) {
                     }
 
                     override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                        if (errorCode != android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) {
-                            a.toast(R.string.hidden_auth_error)
-                        }
+                        if (errorCode == android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) return
+                        android.util.Log.w("Vulcan", "Hidden-app biometric prompt failed ($errorCode): $errString")
+                        launchHiddenCredentialFallback()
                     }
                 },
             )
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            android.util.Log.e("Vulcan", "Could not start hidden-app biometric prompt", e)
+            launchHiddenCredentialFallback()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun launchHiddenCredentialFallback() {
+        if (a.isFinishing || a.isDestroyed) return
+        try {
+            val keyguard = a.getSystemService(android.content.Context.KEYGUARD_SERVICE) as android.app.KeyguardManager
+            if (!keyguard.isDeviceSecure) {
+                a.toast(R.string.hidden_auth_error)
+                return
+            }
+            val intent = keyguard.createConfirmDeviceCredentialIntent(
+                a.getString(R.string.hidden_auth_title),
+                a.getString(R.string.hidden_auth_subtitle),
+            )
+            if (intent == null) {
+                android.util.Log.w("Vulcan", "Device credential confirmation is unavailable")
+                a.toast(R.string.hidden_auth_error)
+                return
+            }
+            a.startActivityForResult(intent, MainActivity.REQ_HIDDEN_AUTH)
+        } catch (e: Exception) {
+            android.util.Log.e("Vulcan", "Could not launch device credential fallback", e)
             a.toast(R.string.hidden_auth_error)
         }
     }

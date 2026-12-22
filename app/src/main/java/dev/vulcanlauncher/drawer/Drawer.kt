@@ -1256,6 +1256,18 @@ class Drawer(private val a: MainActivity) {
     }
 
     /** Opens the drawer directly onto [targetTab] (e.g. `"private"` from a gesture or action shortcut, #149). */
+    /** Opens a one-session list containing only apps the user has hidden. */
+    fun showHiddenApps() {
+        restoreScroll = -1
+        prepare()
+        tab = "hidden"
+        showHidden = false
+        search.setText("")
+        refresh()
+        keyboardOnOpen = false
+        motion.settle(open = true)
+    }
+
     fun showTab(targetTab: String) {
         restoreScroll = -1
         tab = targetTab
@@ -1297,7 +1309,8 @@ class Drawer(private val a: MainActivity) {
 
     /** Opens the drawer [save] kept, at once, on its tab, search and scroll; the keyboard stays down. */
     fun restore(state: Bundle) {
-        tab = state.getString("tab").orEmpty()
+        // Never restore the authenticated-only destination from saved instance state.
+        tab = state.getString("tab").orEmpty().let { if (it == "hidden") homeTab else it }
         val text = state.getString("search").orEmpty()
         val at = state.getInt("scroll", -1)
         // Applied once the apps are in: a refresh before that leaves the list empty.
@@ -1323,6 +1336,8 @@ class Drawer(private val a: MainActivity) {
         flinging = false
         found?.forget()
         showHidden = false
+        // The protected destination is one-session only; reopening the drawer must require authentication again.
+        if (tab == "hidden") tab = homeTab
         // Here, once it's gone, not as the close starts: that rebuilt the list on the close's first frame, and the
         // results swapped to the tab's apps while the sheet faded. Clearing silently avoids a full refresh while GONE.
         if (search.text.isNotEmpty()) {
@@ -1555,6 +1570,9 @@ class Drawer(private val a: MainActivity) {
         fun of(t: String): List<Entry> = built.getOrPut(t) { build(t) }
 
         private fun build(t: String): List<Entry> {
+            // This is a dedicated, one-session destination, not a user-created drawer tab.
+            // Use the same global ordering but include only apps whose keys are in the hidden set.
+            if (t == "hidden") return ordered.filter { it.key in hidden }.map { Entry.AppE(it) }
             val ranks = drawerRanks(groups, t, order)
             val apps =
                 tabApps(keys, groups, t, unlisted, keepInAll, work, workTab, private, homeTab).mapNotNull { k ->

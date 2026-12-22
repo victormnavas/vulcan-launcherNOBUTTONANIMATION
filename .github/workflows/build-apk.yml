@@ -1,5 +1,5 @@
 # Stable personal fork release: no press bounce + protected hidden apps
-# v1.2.1: independent dock position with live preview redraw; schema and settings budget synchronized.
+# v1.2.1: live dock movement while dragging; preview and persisted launcher position synchronized.
 name: Vulcan Sin Rebote — stable build
 
 on:

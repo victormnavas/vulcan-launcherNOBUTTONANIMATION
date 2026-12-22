@@ -57,6 +57,9 @@
     
     <string name="set_lockLayout">Lock layout</string>
     <string name="set_widgetOverlap">Widget overlap when placing</string>
+    <string name="set_widgetStackDirection">Widget stack direction</string>
+    <string name="widgetStack_horizontal">Horizontal</string>
+    <string name="widgetStack_vertical">Vertical</string>
     <string name="set_pageMargin">Page padding</string>
     <string name="padding_sides">Left &amp; right</string>
     <string name="padding_top">Top</string>

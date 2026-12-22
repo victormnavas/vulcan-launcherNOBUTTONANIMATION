@@ -870,6 +870,8 @@ class MainActivity : VulcanActivity() {
             LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 visibility = if (looks.dockOn) View.VISIBLE else View.GONE
+                // This visual-only translation moves the dock without changing the workspace or its measured layout.
+                translationY = if (landscape) 0f else looks.int("dockPosition") * dp
                 // Landscape: the dock is a column down the right edge; its search bar moves under the pages.
                 if (search == "dockAbove" && !landscape) addView(searchBar())
                 val labels = dockLabelDp()

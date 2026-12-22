@@ -2481,6 +2481,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
     val sizeChoice = choiceOf("dockIconSize")!!
     val labelsChoice = choiceOf("dockLabels")!!
     val padChoice = choiceOf("dockPadding")!!
+    val positionChoice = choiceOf("dockPosition")!!
 
     val enabled = looks.dockOn
     val curCols = looks.dockCols
@@ -2582,6 +2583,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                     var labelsVal = looks[labelsChoice]
                     var padX = curPadX
                     var padY = curPadY
+                    var dockPosition = looks.int("dockPosition").coerceIn(0, 32)
                     var tab = 0
                     val sizeHint = sizeHint()
 
@@ -2786,6 +2788,23 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                 sizeAndLabels,
                                 LinearLayout.LayoutParams(-1, -2).apply { topMargin = (10 * dp).roundToInt() },
                             )
+                            addView(
+                                sheetPanel(
+                                    listOf(
+                                        sheetSlider(
+                                            getString(positionChoice.title),
+                                            "$dockPosition dp",
+                                            32,
+                                            dockPosition,
+                                            note = getString(R.string.dock_position_info),
+                                        ) { i, valView ->
+                                            dockPosition = i.coerceIn(0, 32)
+                                            valView.text = "$dockPosition dp"
+                                        },
+                                    ),
+                                ),
+                                LinearLayout.LayoutParams(-1, -2).apply { topMargin = (10 * dp).roundToInt() },
+                            )
                         }
 
                     val paddingTab =
@@ -2853,6 +2872,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                         applyChoice(sizeChoice, sizeChoice.values[sizeIdx])
                         applyChoice(labelsChoice, labelsVal)
                         applyChoice(padChoice, "${padX}x$padY")
+                        applyChoice(positionChoice, dockPosition.toString())
                         store.data
                             .edit()
                             .putInt(

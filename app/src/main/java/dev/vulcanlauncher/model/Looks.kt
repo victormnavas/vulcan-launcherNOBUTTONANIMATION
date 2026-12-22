@@ -567,7 +567,7 @@ val LOOKS =
         Choice(
             DOCK_GROUP,
             "dockPosition",
-            R.string.set_dockPosition,
+            R.string.set_dock_position,
             "0",
             range(0, 32),
             shown = range(0, 32).map { "$it dp" },

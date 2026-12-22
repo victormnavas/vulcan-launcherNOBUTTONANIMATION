@@ -134,13 +134,13 @@ class WidgetStack(
             frames.forEachIndexed { i, f ->
                 if (i == shown) {
                     if (vertical) f.translationY = sharedShift else f.translationX = sharedShift
-                    f.alpha = 1f - progress * 0.25f
+                    f.alpha = 1f - progress * 0.08f
                     f.scaleX = 1f - progress * 0.025f
                     f.scaleY = 1f - progress * 0.025f
                     f.visibility = VISIBLE
                 } else if (i == next && v != 0f) {
                     if (vertical) f.translationY = sharedShift + depth else f.translationX = sharedShift + depth
-                    f.alpha = progress
+                    f.alpha = 0.92f + progress * 0.08f
                     f.scaleX = 0.975f + progress * 0.025f
                     f.scaleY = 0.975f + progress * 0.025f
                     f.visibility = VISIBLE
@@ -236,7 +236,7 @@ class WidgetStack(
         anim?.cancel()
         anim =
             ValueAnimator.ofFloat(offset, if (flip) -dir * extent.toFloat() else 0f).apply {
-                duration = 200
+                duration = 120
                 addUpdateListener { offset = it.animatedValue as Float }
                 addListener(
                     object : AnimatorListenerAdapter() {

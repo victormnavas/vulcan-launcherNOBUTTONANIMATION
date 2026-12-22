@@ -85,7 +85,6 @@ import dev.vulcanlauncher.settings.chooseFavourites
 import dev.vulcanlauncher.settings.drawerTabFill
 import dev.vulcanlauncher.settings.editAllTab
 import dev.vulcanlauncher.settings.editGroup
-import dev.vulcanlauncher.settings.hideAppsMenu
 import dev.vulcanlauncher.settings.saveGroups
 import dev.vulcanlauncher.settings.withWorkSlot
 import dev.vulcanlauncher.showSettings
@@ -2371,7 +2370,6 @@ class Drawer(private val a: MainActivity) {
             row("star", a.getString(R.string.favourites)) { a.chooseFavourites() }
             row("tabs", a.getString(R.string.group_tabs)) { settings(TABS_GROUP) }
             row("folder", a.getString(R.string.group_drawer_folders)) { settings(DRAWER_FOLDERS) }
-            row("hide", a.getString(R.string.choose_hidden_apps)) { a.hideAppsMenu() }
             row("settings", a.getString(R.string.launcher_settings)) { settings() }
         }
     }

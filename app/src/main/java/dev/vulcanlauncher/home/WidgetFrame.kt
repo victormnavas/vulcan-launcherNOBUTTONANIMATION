@@ -124,11 +124,34 @@ class WidgetStack(
             field = v
             val n = frames.size
             val next = if (v < 0) (shown + 1) % n else (shown - 1 + n) % n
-            val extent = if (vertical) height else width
+            val extent = (if (vertical) height else width).coerceAtLeast(1)
+            // Keep both widgets inside the stack's viewport. The incoming widget is revealed in place,
+            // like a Smart Stack, instead of travelling across the home screen from beyond an edge.
+            val progress = (abs(v) / extent.toFloat()).coerceIn(0f, 1f)
+            val direction = if (v < 0) 1f else -1f
+            val sharedShift = v * 0.12f
+            val depth = 14f * dp * (1f - progress) * direction
             frames.forEachIndexed { i, f ->
-                val translation = if (i == shown) v else v + if (v < 0) extent else -extent
-                if (vertical) f.translationY = translation else f.translationX = translation
-                f.visibility = if (i == shown || i == next && v != 0f) VISIBLE else INVISIBLE
+                if (i == shown) {
+                    if (vertical) f.translationY = sharedShift else f.translationX = sharedShift
+                    f.alpha = 1f - progress * 0.25f
+                    f.scaleX = 1f - progress * 0.025f
+                    f.scaleY = 1f - progress * 0.025f
+                    f.visibility = VISIBLE
+                } else if (i == next && v != 0f) {
+                    if (vertical) f.translationY = sharedShift + depth else f.translationX = sharedShift + depth
+                    f.alpha = progress
+                    f.scaleX = 0.975f + progress * 0.025f
+                    f.scaleY = 0.975f + progress * 0.025f
+                    f.visibility = VISIBLE
+                } else {
+                    f.translationX = 0f
+                    f.translationY = 0f
+                    f.alpha = 1f
+                    f.scaleX = 1f
+                    f.scaleY = 1f
+                    f.visibility = INVISIBLE
+                }
             }
         }
 
@@ -239,7 +262,11 @@ class WidgetStack(
     }
 
     override fun dispatchDraw(canvas: Canvas) {
+        // Never let translated widget content paint over neighbouring home-screen icons.
+        val save = canvas.save()
+        canvas.clipRect(0, 0, width, height)
         super.dispatchDraw(canvas)
+        canvas.restoreToCount(save)
         val r = 3 * dp
         val gap = 10 * dp
         if (vertical) {

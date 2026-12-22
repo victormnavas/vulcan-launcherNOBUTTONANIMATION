@@ -373,7 +373,11 @@ android {
     }
     buildTypes {
         // Debug only: the en-XA pseudo-locale shows every translatable string accented, so hardcoded text stands out.
-        debug { isPseudoLocalesEnabled = true }
+        debug {
+            isPseudoLocalesEnabled = true
+            // Keep the test build installable alongside the original launcher without replacing its data.
+            applicationIdSuffix = ".nobuttonanimation"
+        }
         release {
             if (keys != null) signingConfig = signingConfigs.getByName("release")
             // Release only: the unminified dex carried the whole Kotlin stdlib (~2.5 MB); R8 keeps what's used.

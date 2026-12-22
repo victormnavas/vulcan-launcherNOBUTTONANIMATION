@@ -98,6 +98,13 @@ class WidgetStack(
     private var dragging = false
     private var anim: ValueAnimator? = null
 
+    /**
+     * A vertical stack is itself scrollable in both directions (it wraps around). HomeRoot checks this before
+     * claiming a vertical home gesture, so swipes that begin on this stack belong to the widgets, not to actions
+     * such as lock-screen or notification shade. Outside the stack, home gestures remain unchanged.
+     */
+    override fun canScrollVertically(direction: Int): Boolean = vertical && frames.size > 1
+
     init {
         frames.forEachIndexed { i, f ->
             (f.parent as? ViewGroup)?.removeView(f)

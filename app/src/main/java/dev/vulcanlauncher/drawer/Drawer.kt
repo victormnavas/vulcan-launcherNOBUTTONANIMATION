@@ -1309,7 +1309,8 @@ class Drawer(private val a: MainActivity) {
 
     /** Opens the drawer [save] kept, at once, on its tab, search and scroll; the keyboard stays down. */
     fun restore(state: Bundle) {
-        tab = state.getString("tab").orEmpty()
+        // Never restore the authenticated-only destination from saved instance state.
+        tab = state.getString("tab").orEmpty().let { if (it == "hidden") homeTab else it }
         val text = state.getString("search").orEmpty()
         val at = state.getInt("scroll", -1)
         // Applied once the apps are in: a refresh before that leaves the list empty.
@@ -1335,6 +1336,8 @@ class Drawer(private val a: MainActivity) {
         flinging = false
         found?.forget()
         showHidden = false
+        // The protected destination is one-session only; reopening the drawer must require authentication again.
+        if (tab == "hidden") tab = homeTab
         // Here, once it's gone, not as the close starts: that rebuilt the list on the close's first frame, and the
         // results swapped to the tab's apps while the sheet faded. Clearing silently avoids a full refresh while GONE.
         if (search.text.isNotEmpty()) {

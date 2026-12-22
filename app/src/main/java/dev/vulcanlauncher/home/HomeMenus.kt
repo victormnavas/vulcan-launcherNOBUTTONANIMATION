@@ -1008,6 +1008,48 @@ class HomeMenus(private val a: MainActivity) {
 
     // ---- Actions ----
 
+    private fun authenticateHiddenApps() {
+        if (a.repo.spaces.hidden.isEmpty()) {
+            a.toast(R.string.hidden_apps_empty)
+            return
+        }
+        if (android.os.Build.VERSION.SDK_INT < 29) {
+            a.toast(R.string.hidden_auth_unsupported)
+            return
+        }
+        val prompt =
+            android.hardware.biometrics.BiometricPrompt.Builder(a)
+                .setTitle(a.getString(R.string.hidden_auth_title))
+                .setSubtitle(a.getString(R.string.hidden_auth_subtitle))
+                .apply {
+                    if (android.os.Build.VERSION.SDK_INT >= 30) {
+                        setAllowedAuthenticators(
+                            android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                                android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL,
+                        )
+                    } else {
+                        @Suppress("DEPRECATION")
+                        setDeviceCredentialAllowed(true)
+                    }
+                }
+                .build()
+        prompt.authenticate(
+            android.os.CancellationSignal(),
+            a.mainExecutor,
+            object : android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: android.hardware.biometrics.BiometricPrompt.AuthenticationResult) {
+                    if (!a.isFinishing && !a.isDestroyed) a.drawer.showHiddenApps()
+                }
+
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    if (errorCode != android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED &&
+                        errorCode != android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_NEGATIVE_BUTTON
+                    ) a.toast(R.string.hidden_auth_error)
+                }
+            },
+        )
+    }
+
     fun perform(action: String) {
         when {
             action.startsWith("page:") -> a.workspace.snapTo(action.removePrefix("page:").toIntOrNull() ?: 0)
@@ -1032,6 +1074,7 @@ class HomeMenus(private val a: MainActivity) {
                     "private" ->
                         if (a.repo.spaces.privateUser == null) a.toast(R.string.private_not_set_up)
                         else a.drawer.showTab("private")
+                    "hidden" -> authenticateHiddenApps()
                     "now" -> if (a.looks.on("nowPage")) a.showNow()
                     "search" -> a.drawer.show(true)
                     "notifications" ->

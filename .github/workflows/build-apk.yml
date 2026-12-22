@@ -45,15 +45,15 @@ jobs:
       - name: Name final APK and write SHA-256 checksum
         run: |
           cp app/build/outputs/apk/release/app-release.apk vulcan-sin-rebote-apps-ocultas-v1.2.1.apk
-          sha256sum vulcan-sin-rebote-apps-ocultas-v1.2.0.apk > vulcan-sin-rebote-apps-ocultas-v1.2.1.apk.sha256
+          sha256sum vulcan-sin-rebote-apps-ocultas-v1.2.1.apk > vulcan-sin-rebote-apps-ocultas-v1.2.1.apk.sha256
 
       - name: Upload final APK and checksum
         uses: actions/upload-artifact@v4
         with:
           name: vulcan-sin-rebote-apps-ocultas-v1.2.1
           path: |
-            vulcan-sin-rebote-apps-ocultas-v1.2.0.apk
-            vulcan-sin-rebote-apps-ocultas-v1.2.0.apk.sha256
+            vulcan-sin-rebote-apps-ocultas-v1.2.1.apk
+            vulcan-sin-rebote-apps-ocultas-v1.2.1.apk.sha256
           if-no-files-found: error
           retention-days: 14
 
@@ -87,5 +87,5 @@ jobs:
 
             Se adjunta el APK final y su suma SHA-256.
           files: |
-            vulcan-sin-rebote-apps-ocultas-v1.2.0.apk
-            vulcan-sin-rebote-apps-ocultas-v1.2.0.apk.sha256
+            vulcan-sin-rebote-apps-ocultas-v1.2.1.apk
+            vulcan-sin-rebote-apps-ocultas-v1.2.1.apk.sha256

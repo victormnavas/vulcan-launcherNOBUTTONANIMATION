@@ -2796,7 +2796,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                             "$dockPosition dp",
                                             32,
                                             dockPosition,
-                                            note = android.widget.TextView(this).apply {
+                                            note = android.widget.TextView(this@dockIconsLayoutRow).apply {
                                                 text = getString(R.string.dock_position_info)
                                             },
                                         ) { i, valView ->

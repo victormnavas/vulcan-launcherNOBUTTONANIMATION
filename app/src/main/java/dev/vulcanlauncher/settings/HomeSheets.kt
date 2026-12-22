@@ -2796,7 +2796,6 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                             "$dockPosition dp",
                                             32,
                                             dockPosition,
-                                            note = getString(R.string.dock_position_info),
                                         ) { i, valView ->
                                             dockPosition = i.coerceIn(0, 32)
                                             valView.text = "$dockPosition dp"

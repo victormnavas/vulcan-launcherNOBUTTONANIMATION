@@ -2352,13 +2352,6 @@ class Drawer(private val a: MainActivity) {
                         act()
                     },
                 )
-            row(
-                if (showHidden) "hide" else "show",
-                a.getString(if (showHidden) R.string.hidden_hide else R.string.hidden_show),
-            ) {
-                showHidden = !showHidden
-                refresh()
-            }
             row("sort", a.getString(R.string.set_drawerSort)) {
                 a.sheet()
                     .setTitle(R.string.set_drawerSort)

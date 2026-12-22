@@ -1017,31 +1017,40 @@ class HomeMenus(private val a: MainActivity) {
             a.toast(R.string.hidden_auth_unsupported)
             return
         }
-        val prompt =
-            android.hardware.biometrics.BiometricPrompt.Builder(a)
-                .setTitle(a.getString(R.string.hidden_auth_title))
-                .setSubtitle(a.getString(R.string.hidden_auth_subtitle))
-                .apply {
-                    // Framework API: offers biometrics and the device's secure lock credential without a library.
-                    @Suppress("DEPRECATION")
-                    setDeviceCredentialAllowed(true)
-                }
-                .build()
-        prompt.authenticate(
-            android.os.CancellationSignal(),
-            a.mainExecutor,
-            object : android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
-                override fun onAuthenticationSucceeded(result: android.hardware.biometrics.BiometricPrompt.AuthenticationResult) {
-                    if (!a.isFinishing && !a.isDestroyed) a.drawer.showHiddenApps()
-                }
 
-                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    if (errorCode != android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) {
-                        a.toast(R.string.hidden_auth_error)
+        // Keep the platform prompt isolated: OEM biometric services can reject a prompt configuration at runtime.
+        try {
+            val prompt =
+                android.hardware.biometrics.BiometricPrompt.Builder(a)
+                    .setTitle(a.getString(R.string.hidden_auth_title))
+                    .setSubtitle(a.getString(R.string.hidden_auth_subtitle))
+                    .apply {
+                        // Framework API: offers biometrics and the device's secure lock credential without a library.
+                        @Suppress("DEPRECATION")
+                        setDeviceCredentialAllowed(true)
                     }
-                }
-            },
-        )
+                    .build()
+            prompt.authenticate(
+                android.os.CancellationSignal(),
+                a.mainExecutor,
+                object : android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
+                    override fun onAuthenticationSucceeded(result: android.hardware.biometrics.BiometricPrompt.AuthenticationResult) {
+                        if (!a.isFinishing && !a.isDestroyed) {
+                            runCatching { a.drawer.showHiddenApps() }
+                                .onFailure { a.toast(R.string.hidden_auth_error) }
+                        }
+                    }
+
+                    override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                        if (errorCode != android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) {
+                            a.toast(R.string.hidden_auth_error)
+                        }
+                    }
+                },
+            )
+        } catch (_: Exception) {
+            a.toast(R.string.hidden_auth_error)
+        }
     }
 
     fun perform(action: String) {

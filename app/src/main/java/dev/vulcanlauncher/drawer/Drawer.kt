@@ -1256,6 +1256,18 @@ class Drawer(private val a: MainActivity) {
     }
 
     /** Opens the drawer directly onto [targetTab] (e.g. `"private"` from a gesture or action shortcut, #149). */
+    /** Opens a one-session list containing only apps the user has hidden. */
+    fun showHiddenApps() {
+        restoreScroll = -1
+        prepare()
+        tab = "hidden"
+        showHidden = false
+        search.setText("")
+        refresh()
+        keyboardOnOpen = false
+        motion.settle(open = true)
+    }
+
     fun showTab(targetTab: String) {
         restoreScroll = -1
         tab = targetTab

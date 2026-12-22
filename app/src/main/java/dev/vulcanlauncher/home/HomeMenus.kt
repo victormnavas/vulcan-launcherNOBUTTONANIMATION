@@ -1022,15 +1022,9 @@ class HomeMenus(private val a: MainActivity) {
                 .setTitle(a.getString(R.string.hidden_auth_title))
                 .setSubtitle(a.getString(R.string.hidden_auth_subtitle))
                 .apply {
-                    if (android.os.Build.VERSION.SDK_INT >= 30) {
-                        setAllowedAuthenticators(
-                            android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                                android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL,
-                        )
-                    } else {
-                        @Suppress("DEPRECATION")
-                        setDeviceCredentialAllowed(true)
-                    }
+                    // Framework API: offers biometrics and the device's secure lock credential without a library.
+                    @Suppress("DEPRECATION")
+                    setDeviceCredentialAllowed(true)
                 }
                 .build()
         prompt.authenticate(

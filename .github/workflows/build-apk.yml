@@ -1,4 +1,5 @@
 # Stable personal fork release: no press bounce + protected hidden apps
+# v1.2.0: vertical smart widget stacks are included in the stable build.
 name: Vulcan Sin Rebote — stable build
 
 on:

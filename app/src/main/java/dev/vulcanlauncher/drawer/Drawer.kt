@@ -1633,6 +1633,7 @@ class Drawer(private val a: MainActivity) {
                 tab.isNotEmpty() &&
                     tab != "work" &&
                     tab != "private" &&
+                    tab != "hidden" &&
                     groups.none { it.name == tab && it.type == GroupType.TAB }
         )
             tab = homeTab

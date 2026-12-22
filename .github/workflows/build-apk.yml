@@ -1,14 +1,19 @@
-name: Build debug APK
+name: Build optimized APKs
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/build.gradle.kts"
+      - ".github/workflows/build-apk.yml"
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Compile and test debug APK
+    name: Test and compile optimized release APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -32,13 +37,13 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Run unit tests and assemble debug APK
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Run tests and build optimized release APK
+        run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
 
-      - name: Upload debug APK
+      - name: Upload optimized release APK
         uses: actions/upload-artifact@v4
         with:
-          name: vulcan-launcher-nobuttonanimation-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: vulcan-launcher-nobuttonanimation-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14

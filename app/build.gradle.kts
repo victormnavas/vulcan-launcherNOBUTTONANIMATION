@@ -379,7 +379,9 @@ android {
             applicationIdSuffix = ".nobuttonanimation"
         }
         release {
-            if (keys != null) signingConfig = signingConfigs.getByName("release")
+            // Use the CI debug key for this standalone test build; it is not an update signed with the original app key.
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".nobuttonanimation.release"
             // Release only: the unminified dex carried the whole Kotlin stdlib (~2.5 MB); R8 keeps what's used.
             isMinifyEnabled = true
             isShrinkResources = true

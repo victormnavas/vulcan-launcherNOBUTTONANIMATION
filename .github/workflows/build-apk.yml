@@ -4,7 +4,7 @@ name: Vulcan Sin Rebote — stable build
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/hidden-apps-auth, fix/hidden-apps-gesture-crash, fix/hidden-apps-auth-fallback]
+    branches: [main, feature/hidden-apps-auth, fix/hidden-apps-gesture-crash, fix/hidden-apps-auth-fallback, feature/vertical-widget-stacks]
     paths:
       - "app/**"
       - ".github/workflows/build-apk.yml"

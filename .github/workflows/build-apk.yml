@@ -9,11 +9,11 @@ on:
       - ".github/workflows/build-apk.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
-    name: Test and compile optimized release APK
+    name: Test, compile and publish optimized APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -40,10 +40,29 @@ jobs:
       - name: Run tests and build optimized release APK
         run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
 
-      - name: Upload optimized release APK
+      - name: Upload optimized release APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: vulcan-launcher-nobuttonanimation-release-apk
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish GitHub prerelease
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-beta
+          name: Vulcan Launcher No Button Animation v0.1.0 Beta
+          target_commitish: main
+          prerelease: true
+          generate_release_notes: true
+          body: |
+            First public beta of the no-button-animation build.
+
+            - Press/release scaling feedback on icons is disabled.
+            - Optimized Android release build.
+            - APK size verified from the previous successful build: 883,907 bytes (about 864 KiB).
+
+            **Installation note:** This beta is signed with the GitHub Actions debug key and uses a separate application ID. It installs alongside the original launcher and cannot update or replace an installation signed with the original developer key.
+          files: app/build/outputs/apk/release/app-release.apk

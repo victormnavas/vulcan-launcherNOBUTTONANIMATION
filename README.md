@@ -1,59 +1,67 @@
 <div align="center">
 
-<img src="docs/icon.svg" width="112" height="112" alt="Vulcan sunset logo">
+<img src="docs/icon.svg" width="112" height="112" alt="Vulcan">
 
-# Vulcan
+# Vulcan Launcher — Edición personal
 
-**A full launcher under 1 MB.**<br>
-Grids, gestures, icon packs, widgets and smart search, with no libraries and no internet access.
+**SIN ANIMACIÓN AL PULSAR ICONOS · APLICACIONES OCULTAS CON AUTENTICACIÓN BIOMÉTRICA**
 
-### 0.8 MB download · 0 third-party libraries · 0 network permissions
+Fork personal de Vulcan Launcher. Esta edición conserva la base ligera del proyecto original e incorpora dos cambios propios, probados en un Redmi Note 13 con HyperOS:
 
-[![Latest release](https://img.shields.io/github/v/release/krishnanunnir/vulcan-launcher?label=release&color=E8721C)](https://github.com/krishnanunnir/vulcan-launcher/releases/latest)
-[![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](https://vulcanlauncher.dev/download)
-[![No internet permission](https://img.shields.io/badge/internet%20permission-none-2A2A28)](https://vulcanlauncher.dev/permissions)
-[![License: MIT](https://img.shields.io/github/license/krishnanunnir/vulcan-launcher?color=595752)](LICENSE)
+[![Versión estable](https://img.shields.io/github/v/release/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION?label=versi%C3%B3n%20estable&color=2f855a)](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest)
+[![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-595752)](LICENSE)
 
-<a href="https://f-droid.org/packages/dev.vulcanlauncher/"><img src="https://f-droid.org/badge/get-it-on.png" height="66" alt="Get it on F-Droid"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/krishnanunnir/vulcan-launcher"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="66" alt="Get it on Obtainium"></a>
-<a href="https://vulcanlauncher.dev/design/"><img src="docs/design/badge.svg" height="66" alt="Style it in the Vulcan designer"></a>
-<br>
-<a href="https://github.com/krishnanunnir/vulcan-launcher/releases/latest/download/vulcan-launcher.apk"><img src="https://img.shields.io/badge/Download%20APK-E8721C?style=for-the-badge&logo=android&logoColor=white" height="44" alt="Download the latest Vulcan APK"></a>
-&nbsp;
-<a href="https://github.com/krishnanunnir/vulcan-launcher/releases"><img src="https://img.shields.io/badge/All%20releases-2A2A28?style=for-the-badge&logo=github&logoColor=white" height="44" alt="All Vulcan releases on GitHub"></a>
-
-<img src="docs/screenshots/home.jpg" width="40%" alt="Home screen: a clock widget over a sunset wallpaper, a row of apps with a Media folder, five dock apps and the search bar">
-&nbsp;
-<img src="docs/screenshots/settings.jpg" width="40%" alt="Settings: the Vulcan logo and version above home screen, app drawer, folder, search, gesture, Now page and badge options">
+<a href="https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.0.0.apk"><img src="https://img.shields.io/badge/DESCARGAR%20APK%20ESTABLE-v1.0.0-2f855a?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK estable"></a>
 
 </div>
 
-## Features
+## Qué cambia en este fork
 
-- **Your layout:** grids up to 12×12, up to 9 pages with transition effects, widgets you can resize, stack, overlap or place in the dock, a replaceable home search bar, a multi-page dock with a default page, and a layout lock that can relock itself.
-- **App drawer:** a vertical grid, a list or horizontal pages, with search, tabs, nested drawer folders, favourites, a frequently used row and hidden apps.
-- **Smarter search:** forgives typos, matches initials, finds shortcuts, settings and contacts, does sums and unit conversions, sets timers and alarms.
-- **Gestures:** swipe, double-tap, pinch, or swipe and rotate with two fingers to open apps, websites, shortcuts, Private Space, notifications, the flashlight or the screen lock.
-- **Your look:** icon packs, themed icons, shapes, custom icons and labels, folder previews, app launch animations (and apps that close back into their icon), per-app language picker, night mode on a schedule.
-- **Notification badges:** dots, counts or the notification's own picture on app icons.
-- **Now page:** date, music, upcoming events, favourite contacts and cards of your own.
-- **Import and backups:** bring your home screen, app drawer, gestures and icon shape across from Nova, Lawnchair or Octopi, and back up, send or share your whole setup, keep the daily automatic backups in a folder you choose, or open a backup straight from your file manager.
-- **Private by design:** no internet permission, no ads, no analytics. [What each permission is for](https://vulcanlauncher.dev/permissions).
+### 1. Sin animación de rebote al pulsar los iconos
 
-## Install
+Se eliminó la animación de escala o rebote que se produce al presionar y soltar los iconos. La interacción queda directa, limpia y sin ese movimiento adicional. Se mantienen las demás funciones y animaciones propias del launcher.
 
-Get it from [F-Droid](https://f-droid.org/packages/dev.vulcanlauncher/), [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/krishnanunnir/vulcan-launcher) or as an [APK](https://github.com/krishnanunnir/vulcan-launcher/releases/latest/download/vulcan-launcher.apk) (Android 8+), then press **Home** and pick **Vulcan → Always**. Coming from another launcher? See the [migration guide](https://vulcanlauncher.dev/migrate).
+### 2. Aplicaciones ocultas protegidas con autenticación del sistema
 
-## Learn more
+Se añadió la acción de gesto **«Aplicaciones ocultas»**. Al ejecutarla, Android solicita autenticación antes de revelar la lista:
 
-- [Website](https://vulcanlauncher.dev/): overview, [Vulcan vs Nova](https://vulcanlauncher.dev/nova-alternative), [Nova 8.9.4 privacy analysis](https://vulcanlauncher.dev/nova-launcher-privacy), [migration guide](https://vulcanlauncher.dev/migrate), [de-Googled Android guide](https://vulcanlauncher.dev/degoogled-android-launcher), [download & APK verification](https://vulcanlauncher.dev/download), [changelog](https://vulcanlauncher.dev/changelog) ([Atom feed](https://vulcanlauncher.dev/feed.xml)), [Vulcan Designer](https://vulcanlauncher.dev/design/), and [wallpapers](https://vulcanlauncher.dev/wallpapers)
-- [Offline Cards gallery](https://addon.vulcanlauncher.dev/) and [Alloy native Android widgets](https://alloy.vulcanlauncher.dev/)
-- [Guide](docs/GUIDE.md) ([web](https://vulcanlauncher.dev/guide)): install options, importing from another launcher, sharing a style, AI-assisted layouts, what Vulcan won't do
-- [Privacy and permissions](docs/PERMISSIONS.md) ([web](https://vulcanlauncher.dev/permissions)) and [privacy policy](https://vulcanlauncher.dev/privacy)
-- [Building from source](docs/BUILDING.md) and [architecture](docs/ARCHITECTURE.md)
-- [Translating](docs/TRANSLATING.md)
-- [Discord](https://discord.gg/SH4R7ERCVK): quick questions, help and home screen setups (bugs and ideas stay on GitHub)
+- Usa la huella cuando el servicio biométrico del dispositivo está disponible.
+- Si HyperOS no consigue iniciar la ventana biométrica, recurre a la pantalla segura de Android para solicitar el PIN, patrón o contraseña del dispositivo.
+- La lista de aplicaciones ocultas sólo se muestra después de que Android confirma la autenticación.
 
-## License
+La función no guarda ni recibe la huella, el PIN ni el patrón: la comprobación la realiza el propio sistema Android.
 
-[MIT](LICENSE).
+## Funciones heredadas de Vulcan
+
+- Launcher ligero, con cuadrícula configurable, páginas, widgets y dock.
+- Cajón de aplicaciones con búsqueda, pestañas, carpetas y favoritos.
+- Gestos personalizables.
+- Paquetes, formas y etiquetas de iconos.
+- Insignias de notificaciones y página Now.
+- Copias de seguridad e importación de diseños.
+- Sin permiso de Internet, anuncios ni analítica en esta edición.
+
+## Descargar e instalar
+
+**[Descargar Vulcan Launcher — Sin Rebote + Aplicaciones Ocultas v1.0.0](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.0.0.apk)**
+
+El APK de este fork utiliza un identificador de aplicación independiente del Vulcan original, por lo que puede convivir con él. Para actualizar esta edición en el futuro, instala una APK firmada con la misma clave que esta versión. No desinstales la versión que ya tienes funcionando antes de comprobar la firma de una actualización.
+
+Requisito mínimo: Android 8.0 (API 26).
+
+## Verificación
+
+Cada publicación incluye el archivo SHA-256 correspondiente para comprobar la integridad del APK descargado.
+
+## Proyecto original y licencia
+
+Este trabajo es un fork de [Vulcan Launcher](https://github.com/krishnanunnir/vulcan-launcher), creado por Krishnanunni R. Se conservan los avisos de autoría y la [licencia MIT](LICENSE) del proyecto base. Las modificaciones específicas de esta edición se mantienen en este repositorio.
+
+## Compilar desde el código fuente
+
+Con Android SDK instalado:
+
+```bash
+./gradlew testDebugUnitTest assembleRelease
+```

@@ -1,5 +1,5 @@
-# Rebuild after hidden-apps gesture crash fix
-name: Build optimized APKs
+# Stable personal fork release: no press bounce + protected hidden apps
+name: Vulcan Sin Rebote — stable build
 
 on:
   workflow_dispatch:
@@ -41,29 +41,48 @@ jobs:
       - name: Run tests and build optimized release APK
         run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
 
-      - name: Upload optimized release APK artifact
+      - name: Name final APK and write SHA-256 checksum
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk vulcan-sin-rebote-apps-ocultas-v1.0.0.apk
+          sha256sum vulcan-sin-rebote-apps-ocultas-v1.0.0.apk > vulcan-sin-rebote-apps-ocultas-v1.0.0.apk.sha256
+
+      - name: Upload final APK and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: vulcan-launcher-nobuttonanimation-release-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          name: vulcan-sin-rebote-apps-ocultas-v1.0.0
+          path: |
+            vulcan-sin-rebote-apps-ocultas-v1.0.0.apk
+            vulcan-sin-rebote-apps-ocultas-v1.0.0.apk.sha256
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publish GitHub prerelease
+      - name: Publish stable GitHub release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.2.0-beta
-          name: Vulcan Launcher No Button Animation v0.2.0 Beta
+          tag_name: v1.0.0
+          name: Vulcan Launcher Sin Rebote + Aplicaciones Ocultas v1.0.0
           target_commitish: main
-          prerelease: true
+          prerelease: false
+          make_latest: true
           generate_release_notes: true
           body: |
-            Second beta: authenticated hidden applications gesture action.
+            # Vulcan Launcher — Edición personal v1.0.0
 
-            - Press/release scaling feedback on icons is disabled.
-            - Optimized Android release build.
-            - Adds the authenticated “Aplicaciones ocultas” gesture action.
+            Versión estable de este fork personal, basada en Vulcan Launcher.
 
-            **Installation note:** This beta is signed with the GitHub Actions debug key and uses a separate application ID. It installs alongside the original launcher and cannot update or replace an installation signed with the original developer key.
-          files: app/build/outputs/apk/release/app-release.apk
+            ## Cambios propios
+            - Eliminada la animación de escala/rebote al presionar y soltar los iconos.
+            - Añadida la acción de gesto **«Aplicaciones ocultas»**, protegida por la autenticación del sistema Android.
+            - Autenticación biométrica cuando está disponible, con alternativa a la credencial segura del dispositivo (PIN, patrón o contraseña) si el servicio biométrico no consigue iniciar.
+            - Las aplicaciones ocultas sólo se muestran tras una autenticación correcta.
+
+            ## Compatibilidad
+            - Android 8.0 o superior.
+            - Aplicación independiente del Vulcan original; se puede instalar en paralelo.
+            - Sin permiso de Internet.
+
+            Se adjunta el APK final y su suma SHA-256.
+          files: |
+            vulcan-sin-rebote-apps-ocultas-v1.0.0.apk
+            vulcan-sin-rebote-apps-ocultas-v1.0.0.apk.sha256

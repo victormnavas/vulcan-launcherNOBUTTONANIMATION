@@ -1,3 +1,4 @@
+# Rebuild after hidden-apps gesture crash fix
 name: Build optimized APKs
 
 on:

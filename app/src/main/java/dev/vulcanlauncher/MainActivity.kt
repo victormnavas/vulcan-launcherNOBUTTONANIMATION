@@ -959,6 +959,10 @@ class MainActivity : VulcanActivity() {
         val dockHeight = ((dockIconDp() + 28 + dockLabelDp() + 2 * dockPadY) * dp).toInt()
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            // The dock's independent downward offset enters the bottom system-bar inset. Do not clip it at
+            // the content padding edge: otherwise translationY is applied but the moved dock is invisible.
+            clipToPadding = false
+            clipChildren = false
             if (search == "top") addView(searchBar())
             // As an overlay, later children (indicator, dock) are pulled up over the bottom of the pages.
             val overlay = looks.on("dockOverlay") && looks.dockOn && !landscape

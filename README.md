@@ -4,15 +4,15 @@
 
 # Vulcan Launcher — Edición personal
 
-**SIN REBOTE AL PULSAR ICONOS · APLICACIONES OCULTAS CON BIOMETRÍA · PILAS INTELIGENTES DE WIDGETS VERTICALES Y HORIZONTALES**
+**DOCK AJUSTABLE · SIN REBOTE AL PULSAR ICONOS · APLICACIONES OCULTAS CON BIOMETRÍA · PILAS INTELIGENTES DE WIDGETS**
 
-Fork personal de Vulcan Launcher. Esta edición conserva la base ligera del proyecto original e incorpora tres mejoras propias, probadas en un Redmi Note 13 con HyperOS:
+Fork personal de Vulcan Launcher. Esta edición conserva la base ligera del proyecto original e incorpora cuatro mejoras propias, probadas en un Redmi Note 13 con HyperOS:
 
-[![Versión estable](https://img.shields.io/github/v/release/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION?label=versi%C3%B3n%20estable&color=2f855a)](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest)
-[![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest)
+[![Versión estable](https://img.shields.io/github/v/release/victormnavas/vulcan-launcherNOBUTTONANIMATION?label=versi%C3%B3n%20estable&color=2f855a)](https://github.com/victormnavas/vulcan-launcherNOBUTTONANIMATION/releases/latest)
+[![Android 8+](https://img.shields.io/badge/Android-8%2B-4E8F3A?logo=android&logoColor=white)](https://github.com/victormnavas/vulcan-launcherNOBUTTONANIMATION/releases/latest)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-595752)](LICENSE)
 
-<a href="https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.2.0.apk"><img src="https://img.shields.io/badge/DESCARGAR%20APK%20ESTABLE-v1.2.0-2f855a?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK estable"></a>
+<a href="https://github.com/victormnavas/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.2.1.apk"><img src="https://img.shields.io/badge/DESCARGAR%20APK%20ESTABLE-v1.2.1-2f855a?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK estable"></a>
 
 </div>
 
@@ -43,6 +43,15 @@ Ahora puedes agrupar varios widgets en el mismo espacio y elegir desde los ajust
 
 La dirección se configura en **Ajustes → Pantalla de inicio → Widgets → Dirección de las pilas de widgets**. El modo horizontal se conserva como valor predeterminado para respetar los diseños existentes.
 
+### 4. Posición vertical independiente del dock
+
+Se incorporó un control deslizante en **Ajustes → Apariencia → Dock**, con un recorrido de **−32 dp a +32 dp**:
+- Los valores negativos suben el dock; los positivos lo bajan; 0 conserva la posición original.
+- El cambio mueve el dock real y su zona táctil, no solamente una previsualización.
+- El espacio y la cuadrícula del escritorio permanecen independientes del ajuste del dock.
+- La posición se aplica en vivo mientras se mueve el control y queda guardada al confirmar los ajustes.
+- En orientación horizontal se conserva el dock lateral, sin aplicar el desplazamiento vertical.
+
 ## Funciones heredadas de Vulcan
 
 - Launcher ligero, con cuadrícula configurable, páginas, widgets y dock.
@@ -55,7 +64,7 @@ La dirección se configura en **Ajustes → Pantalla de inicio → Widgets → D
 
 ## Descargar e instalar
 
-**[Descargar Vulcan Launcher — Sin Rebote + Aplicaciones Ocultas v1.2.0](https://github.com/victormnavaso-afk/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.2.0.apk)**
+**[Descargar Vulcan Launcher — Edición personal v1.2.1](https://github.com/victormnavas/vulcan-launcherNOBUTTONANIMATION/releases/latest/download/vulcan-sin-rebote-apps-ocultas-v1.2.1.apk)**
 
 El APK de este fork utiliza un identificador de aplicación independiente del Vulcan original, por lo que puede convivir con él. Para actualizar esta edición en el futuro, instala una APK firmada con la misma clave que esta versión. No desinstales la versión que ya tienes funcionando antes de comprobar la firma de una actualización.
 

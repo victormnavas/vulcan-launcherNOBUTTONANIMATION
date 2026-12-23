@@ -566,6 +566,14 @@ val LOOKS =
         ),
         Choice(
             DOCK_GROUP,
+            "dockPosition",
+            R.string.set_dock_position,
+            "0",
+            range(-32, 32),
+            shown = range(-32, 32).map { value -> if (value.toInt() > 0) "+$value dp" else "$value dp" },
+        ),
+        Choice(
+            DOCK_GROUP,
             "dockBg",
             R.string.set_dockBg,
             "none",
@@ -1016,7 +1024,7 @@ val SECTIONS: Map<String, List<Pair<Int, List<String>>>> =
                 R.string.sec_layout_appearance to
                     listOf(
                         "dock",
-                        "dockCols+dockPages+dockIconSize+dockLabels+dockPadding",
+                        "dockCols+dockPages+dockIconSize+dockLabels+dockPadding+dockPosition",
                         "dockBg+dockColor+dockAlpha+dockShadow",
                         "dockBehindNav",
                     ),

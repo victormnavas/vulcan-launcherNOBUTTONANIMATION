@@ -2481,6 +2481,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
     val sizeChoice = choiceOf("dockIconSize")!!
     val labelsChoice = choiceOf("dockLabels")!!
     val padChoice = choiceOf("dockPadding")!!
+    val positionChoice = choiceOf("dockPosition")!!
 
     val enabled = looks.dockOn
     val curCols = looks.dockCols
@@ -2582,6 +2583,8 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                     var labelsVal = looks[labelsChoice]
                     var padX = curPadX
                     var padY = curPadY
+                    var dockPosition = looks.int("dockPosition").coerceIn(-32, 32)
+                    fun dockPositionLabel() = if (dockPosition > 0) "+$dockPosition dp" else "$dockPosition dp"
                     var tab = 0
                     val sizeHint = sizeHint()
 
@@ -2622,7 +2625,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                 )
 
                             override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-                                setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), (104 * dp).roundToInt())
+                                setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), (136 * dp).roundToInt())
                             }
 
                             override fun onDraw(canvas: Canvas) {
@@ -2635,7 +2638,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                 val extraY = (padY / 16f) * 14 * dp
                                 val labelH = if (dockLabels) labelPaint.textSize + 2.5f * dp else 0f
                                 val barH = 50 * dp + labelH + extraY
-                                val top = (h - barH) / 2f + (if (dockPages > 1) 4 * dp else 0f)
+                                val top = (h - barH) / 2f + (if (dockPages > 1) 4 * dp else 0f) + dockPosition * dp
                                 rect.set(sidePad, top, w - sidePad, top + barH)
                                 drawDockBar(canvas, rect, bg, bgColor, bgAlpha, bgShadow, p)
 
@@ -2786,6 +2789,31 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                 sizeAndLabels,
                                 LinearLayout.LayoutParams(-1, -2).apply { topMargin = (10 * dp).roundToInt() },
                             )
+                            addView(
+                                sheetPanel(
+                                    listOf(
+                                        sheetSlider(
+                                            getString(positionChoice.title),
+                                            dockPositionLabel(),
+                                            64,
+                                            dockPosition + 32,
+                                            note = android.widget.TextView(this.context).apply {
+                                                text = getString(R.string.dock_position_info)
+                                            },
+                                        ) { i, valView ->
+                                            dockPosition = (i - 32).coerceIn(-32, 32)
+                                            valView.text = dockPositionLabel()
+                                            // Move the live dock through its fixed-height layout slot; this does not resize the workspace.
+                                            dev.vulcanlauncher.MainActivity.running?.get()
+                                                ?.takeUnless { it.isDestroyed }
+                                                ?.setDockPosition(dockPosition)
+                                            // Redraw continuously so the preview follows the slider immediately.
+                                            preview.invalidate()
+                                        },
+                                    ),
+                                ),
+                                LinearLayout.LayoutParams(-1, -2).apply { topMargin = (10 * dp).roundToInt() },
+                            )
                         }
 
                     val paddingTab =
@@ -2853,6 +2881,7 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                         applyChoice(sizeChoice, sizeChoice.values[sizeIdx])
                         applyChoice(labelsChoice, labelsVal)
                         applyChoice(padChoice, "${padX}x$padY")
+                        applyChoice(positionChoice, dockPosition.toString())
                         store.data
                             .edit()
                             .putInt(

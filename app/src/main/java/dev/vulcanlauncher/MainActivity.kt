@@ -1022,7 +1022,7 @@ class MainActivity : VulcanActivity() {
                 val offsetPx = (looks.int("dockPosition") * dp).toInt()
                 val baseBottomMargin = if (floatingDock) (10 * dp).toInt() else 0
                 val slot =
-                    DockPositionSlot(this, baseBottomMargin).apply {
+                    DockPositionSlot(this@MainActivity, baseBottomMargin).apply {
                         addView(dockBox, FrameLayout.LayoutParams(-1, -2))
                         offsetY = offsetPx
                     }

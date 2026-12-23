@@ -2362,10 +2362,11 @@ private class DockPositionSlot(context: Context, private val baseBottomMargin: I
     var offsetY: Int = 0
         set(value) {
             field = value.coerceAtLeast(0)
-            val child = getChildAt(0)
-            (child?.layoutParams as? FrameLayout.LayoutParams)?.let {
-                it.topMargin = field
-                child.layoutParams = it
+            getChildAt(0)?.let { dock ->
+                (dock.layoutParams as? FrameLayout.LayoutParams)?.let {
+                    it.topMargin = field
+                    dock.layoutParams = it
+                }
             }
             (layoutParams as? LinearLayout.LayoutParams)?.let {
                 it.bottomMargin = baseBottomMargin - field

@@ -162,6 +162,17 @@ class LooksTest {
     }
 
     @Test
+    fun dockPositionSupportsUpAndDown() {
+        val choice = LOOKS.single { it.key == "dockPosition" }
+        assertEquals("0", choice.default)
+        assertEquals((-32..32).map { it.toString() }, choice.values)
+        assertEquals(-32, choice.intOf("-99"))
+        assertEquals(-12, choice.intOf("-12"))
+        assertEquals(0, choice.intOf(null))
+        assertEquals(32, choice.intOf("99"))
+    }
+
+    @Test
     fun pagePaddingReadsSidesTopAndBottom() {
         assertEquals(Triple(16, 8, 24), paddingOf("16x8x24"))
         // Two numbers, from before top and bottom were split (#96): the second is both.

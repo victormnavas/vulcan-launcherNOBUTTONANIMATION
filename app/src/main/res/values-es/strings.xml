@@ -69,6 +69,8 @@
     <string name="set_dockPages">Páginas del dock</string>
     <string name="set_dockIconSize">Tamaño de los iconos</string>
     <string name="set_dockLabels">Etiquetas</string>
+    <string name="set_dock_position">Posición vertical del dock</string>
+    <string name="dock_position_info">Mueve únicamente el dock: los valores negativos lo suben y los positivos lo bajan. Los iconos y la cuadrícula del escritorio no se mueven.</string>
     <string name="set_dockBg">Fondo</string>
     <string name="dockBg_housing">Carcasa</string>
     <string name="dockBg_glass">Cristal</string>

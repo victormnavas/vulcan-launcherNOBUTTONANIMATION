@@ -2583,7 +2583,8 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                     var labelsVal = looks[labelsChoice]
                     var padX = curPadX
                     var padY = curPadY
-                    var dockPosition = looks.int("dockPosition").coerceIn(0, 32)
+                    var dockPosition = looks.int("dockPosition").coerceIn(-32, 32)
+                    fun dockPositionLabel() = if (dockPosition > 0) "+$dockPosition dp" else "$dockPosition dp"
                     var tab = 0
                     val sizeHint = sizeHint()
 
@@ -2793,15 +2794,15 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                     listOf(
                                         sheetSlider(
                                             getString(positionChoice.title),
-                                            "$dockPosition dp",
-                                            32,
-                                            dockPosition,
+                                            dockPositionLabel(),
+                                            64,
+                                            dockPosition + 32,
                                             note = android.widget.TextView(this.context).apply {
                                                 text = getString(R.string.dock_position_info)
                                             },
                                         ) { i, valView ->
-                                            dockPosition = i.coerceIn(0, 32)
-                                            valView.text = "$dockPosition dp"
+                                            dockPosition = (i - 32).coerceIn(-32, 32)
+                                            valView.text = dockPositionLabel()
                                             // Move the live dock through its fixed-height layout slot; this does not resize the workspace.
                                             dev.vulcanlauncher.MainActivity.running?.get()
                                                 ?.takeUnless { it.isDestroyed }

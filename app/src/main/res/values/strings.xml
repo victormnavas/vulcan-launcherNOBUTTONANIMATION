@@ -1386,7 +1386,7 @@
     <string name="folderIconColor_window">Match open folder</string>
     <string name="set_dockPadding">Dock padding</string>
     <string name="set_dock_position">Vertical dock position</string>
-    <string name="dock_position_info">Moves only the dock down, without shifting or resizing desktop icons. Keep clear of navigation gestures.</string>
+    <string name="dock_position_info">Moves only the dock: negative values move it up, positive values move it down. Desktop icons and grid stay in place.</string>
     <string name="padding_top_bottom">Top &amp; bottom</string>
     <string name="set_dockInfinite">Infinite scroll</string>
     <string name="set_dockInfinite_info">Wrap past the last dock page back to the first</string>

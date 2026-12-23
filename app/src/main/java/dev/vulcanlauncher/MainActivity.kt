@@ -270,7 +270,7 @@ class MainActivity : VulcanActivity() {
 
     /** Apply a preview change to the live dock using layout coordinates, not a visual translation. */
     fun setDockPosition(position: Int) {
-        dockPositionSlot?.offsetY = if (landscape) 0 else (position.coerceIn(0, 32) * dp).toInt()
+        dockPositionSlot?.offsetY = if (landscape) 0 else (position.coerceIn(-32, 32) * dp).toInt()
     }
 
     lateinit var indicator: Indicator
@@ -1017,26 +1017,22 @@ class MainActivity : VulcanActivity() {
                 )
             if (landscape && search in listOf("dockAbove", "dockBelow")) addView(searchBar())
             if (!landscape) {
-                // Reserve exactly the dock's old measured height. The dock itself is laid out lower inside this
-                // non-clipping slot, so the workspace grid keeps the same bounds and cell geometry.
-                val offsetPx = (looks.int("dockPosition") * dp).toInt()
+                // A signed offset expands the slot by its absolute value. For DOWN, the extra height is cancelled by
+                // a negative bottom margin; for UP, the slot's top margin is reduced by the same amount. In either
+                // direction, the row contributes exactly the same height, so the workspace grid does not move.
+                val baseTopMargin = if (floatingDock) (4 * dp).toInt() else 0
                 val baseBottomMargin = if (floatingDock) (10 * dp).toInt() else 0
-                val slot =
-                    DockPositionSlot(this@MainActivity, baseBottomMargin).apply {
-                        addView(dockBox, FrameLayout.LayoutParams(-1, -2))
-                        offsetY = offsetPx
-                    }
+                val sideMargin = if (floatingDock) (14 * dp).toInt() else 0
+                val slot = DockPositionSlot(this@MainActivity, baseTopMargin, baseBottomMargin)
+                slot.addView(dockBox, FrameLayout.LayoutParams(-1, -2))
                 dockPositionSlot = slot
                 addView(
                     slot,
                     LinearLayout.LayoutParams(-1, -2).apply {
-                        if (floatingDock)
-                            setMargins((14 * dp).toInt(), (4 * dp).toInt(), (14 * dp).toInt(), baseBottomMargin)
-                        // The slot grows by the offset, but this equal negative margin keeps the row's total
-                        // contribution unchanged. Workspace measurement and icon positions therefore stay fixed.
-                        bottomMargin = baseBottomMargin - offsetPx
+                        setMargins(sideMargin, baseTopMargin, sideMargin, baseBottomMargin)
                     },
                 )
+                slot.offsetY = (looks.int("dockPosition").coerceIn(-32, 32) * dp).toInt()
             } else {
                 dockPositionSlot = null
             }
@@ -2354,22 +2350,30 @@ class MainActivity : VulcanActivity() {
 }
 
 /**
- * The dock's own row. FrameLayout includes the child's top margin in its measured height, so a lower dock remains
- * inside its touch bounds. Its negative bottom margin cancels that added height in the parent LinearLayout, preserving
- * the exact space previously allocated to the dock and leaving the workspace grid unchanged.
+ * The dock's own row. Its child margins add abs(offsetY) to the measured slot. The parent compensates that extra
+ * height on the same side the dock moves toward, leaving the row's total contribution unchanged. The child stays
+ * inside the slot's bounds in both directions, so its visible and touch areas move together.
  */
-private class DockPositionSlot(context: Context, private val baseBottomMargin: Int) : FrameLayout(context) {
+private class DockPositionSlot(
+    context: Context,
+    private val baseTopMargin: Int,
+    private val baseBottomMargin: Int,
+) : FrameLayout(context) {
     var offsetY: Int = 0
         set(value) {
-            field = value.coerceAtLeast(0)
+            field = value
+            val down = field.coerceAtLeast(0)
+            val up = (-field).coerceAtLeast(0)
             getChildAt(0)?.let { dock ->
                 (dock.layoutParams as? FrameLayout.LayoutParams)?.let {
-                    it.topMargin = field
+                    it.topMargin = down
+                    it.bottomMargin = up
                     dock.layoutParams = it
                 }
             }
             (layoutParams as? LinearLayout.LayoutParams)?.let {
-                it.bottomMargin = baseBottomMargin - field
+                it.topMargin = baseTopMargin - up
+                it.bottomMargin = baseBottomMargin - down
                 layoutParams = it
             }
             requestLayout()

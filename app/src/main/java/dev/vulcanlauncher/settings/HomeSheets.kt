@@ -2802,13 +2802,10 @@ fun SettingsActivity.dockIconsLayoutRow(): View {
                                         ) { i, valView ->
                                             dockPosition = i.coerceIn(0, 32)
                                             valView.text = "$dockPosition dp"
-                                            // Update the real home dock immediately, not only the preview.
-                                            val home = dev.vulcanlauncher.MainActivity.running?.get()
+                                            // Move the live dock through its fixed-height layout slot; this does not resize the workspace.
+                                            dev.vulcanlauncher.MainActivity.running?.get()
                                                 ?.takeUnless { it.isDestroyed }
-                                            val isLandscape = resources.configuration.orientation ==
-                                                android.content.res.Configuration.ORIENTATION_LANDSCAPE
-                                            home?.dockBox?.translationY =
-                                                if (isLandscape) 0f else dockPosition * resources.displayMetrics.density
+                                                ?.setDockPosition(dockPosition)
                                             // Redraw continuously so the preview follows the slider immediately.
                                             preview.invalidate()
                                         },

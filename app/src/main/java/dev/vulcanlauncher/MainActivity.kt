@@ -265,6 +265,14 @@ class MainActivity : VulcanActivity() {
     lateinit var dockBox: LinearLayout
         private set
 
+    /** The dock's measured slot stays fixed; only its child is laid lower, without resizing the workspace. */
+    private var dockPositionSlot: DockPositionSlot? = null
+
+    /** Apply a preview change to the live dock using layout coordinates, not a visual translation. */
+    fun setDockPosition(position: Int) {
+        dockPositionSlot?.offsetY = if (landscape) 0 else (position.coerceIn(0, 32) * dp).toInt()
+    }
+
     lateinit var indicator: Indicator
         private set
 
@@ -870,8 +878,6 @@ class MainActivity : VulcanActivity() {
             LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 visibility = if (looks.dockOn) View.VISIBLE else View.GONE
-                // This visual-only translation moves the dock without changing the workspace or its measured layout.
-                translationY = if (landscape) 0f else looks.int("dockPosition") * dp
                 // Landscape: the dock is a column down the right edge; its search bar moves under the pages.
                 if (search == "dockAbove" && !landscape) addView(searchBar())
                 val labels = dockLabelDp()
@@ -1010,14 +1016,25 @@ class MainActivity : VulcanActivity() {
                     LinearLayout.LayoutParams(-1, (20 * dp).toInt()),
                 )
             if (landscape && search in listOf("dockAbove", "dockBelow")) addView(searchBar())
-            if (!landscape)
+            if (!landscape) {
+                // Reserve exactly the dock's old measured height. The dock itself is laid out lower inside this
+                // non-clipping slot, so the workspace grid keeps the same bounds and cell geometry.
+                val slot =
+                    DockPositionSlot(this).apply {
+                        offsetY = (looks.int("dockPosition") * dp).toInt()
+                        addView(dockBox, FrameLayout.LayoutParams(-1, -2))
+                    }
+                dockPositionSlot = slot
                 addView(
-                    dockBox,
+                    slot,
                     LinearLayout.LayoutParams(-1, -2).apply {
                         if (floatingDock)
                             setMargins((14 * dp).toInt(), (4 * dp).toInt(), (14 * dp).toInt(), (10 * dp).toInt())
                     },
                 )
+            } else {
+                dockPositionSlot = null
+            }
             if (search == "bottom") addView(searchBar())
             // Spring-loaded, the page is a card: holding a drag beside it turns the page, as the edge of a full page
             // does.
@@ -2328,6 +2345,39 @@ class MainActivity : VulcanActivity() {
                     }
             }
         }
+    }
+}
+
+/**
+ * A fixed-height layout slot for the dock. Its child is physically laid out [offsetY] pixels lower while the slot keeps
+ * the original measured height. The overflow remains drawable and touchable, without stealing height from the workspace.
+ */
+private class DockPositionSlot(context: Context) : FrameLayout(context) {
+    var offsetY: Int = 0
+        set(value) {
+            field = value.coerceAtLeast(0)
+            requestLayout()
+            invalidate()
+        }
+
+    init {
+        clipChildren = false
+        clipToPadding = false
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        if (childCount == 0) return
+        val child = getChildAt(0)
+        val lp = child.layoutParams as FrameLayout.LayoutParams
+        val childLeft = paddingLeft + lp.leftMargin
+        val childTop = paddingTop + lp.topMargin + offsetY
+        child.layout(childLeft, childTop, childLeft + child.measuredWidth, childTop + child.measuredHeight)
+    }
+
+    // The child extends below the slot; expose that lower strip to the parent touch dispatcher too.
+    override fun getHitRect(outRect: Rect) {
+        super.getHitRect(outRect)
+        outRect.bottom += offsetY
     }
 }
 

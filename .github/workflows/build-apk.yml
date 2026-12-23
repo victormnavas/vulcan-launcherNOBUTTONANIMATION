@@ -1,5 +1,5 @@
-# Stable personal fork release: no press bounce + protected hidden apps
-# v1.2.1: live dock movement while dragging; preview and persisted launcher position synchronized.
+# Stable personal fork release: independent dock position + no press bounce + protected hidden apps
+# v1.2.1: independent live dock position control (-32 dp to +32 dp), preserving workspace grid and landscape dock.
 name: Vulcan Sin Rebote — stable build
 
 on:
@@ -62,7 +62,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.2.1
-          name: Vulcan Launcher Sin Rebote + Aplicaciones Ocultas v1.2.1
+          name: Vulcan Launcher — Edición personal v1.2.1
           target_commitish: main
           prerelease: false
           make_latest: true
@@ -78,6 +78,9 @@ jobs:
             - Autenticación biométrica cuando está disponible, con alternativa a la credencial segura del dispositivo (PIN, patrón o contraseña) si el servicio biométrico no consigue iniciar.
             - Las aplicaciones ocultas sólo se muestran tras una autenticación correcta.
             - Pilas inteligentes de widgets con dirección horizontal o vertical configurable.
+            - Nuevo deslizador de posición vertical independiente del dock: de −32 dp (subir) a +32 dp (bajar), con actualización en vivo y posición guardada.
+            - El movimiento afecta al dock real y a su zona táctil sin desplazar la cuadrícula ni el espacio del escritorio.
+            - En orientación horizontal se conserva el dock lateral y se ignora el desplazamiento vertical.
             - Modo vertical inspirado en Smart Stack del iPhone: transición superpuesta, rápida y recortada al espacio de la pila para no invadir los iconos vecinos.
 
             ## Compatibilidad

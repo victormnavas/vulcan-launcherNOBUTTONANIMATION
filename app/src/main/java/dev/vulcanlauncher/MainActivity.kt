@@ -1019,17 +1019,22 @@ class MainActivity : VulcanActivity() {
             if (!landscape) {
                 // Reserve exactly the dock's old measured height. The dock itself is laid out lower inside this
                 // non-clipping slot, so the workspace grid keeps the same bounds and cell geometry.
+                val offsetPx = (looks.int("dockPosition") * dp).toInt()
+                val baseBottomMargin = if (floatingDock) (10 * dp).toInt() else 0
                 val slot =
-                    DockPositionSlot(this).apply {
-                        offsetY = (looks.int("dockPosition") * dp).toInt()
+                    DockPositionSlot(this, baseBottomMargin).apply {
                         addView(dockBox, FrameLayout.LayoutParams(-1, -2))
+                        offsetY = offsetPx
                     }
                 dockPositionSlot = slot
                 addView(
                     slot,
                     LinearLayout.LayoutParams(-1, -2).apply {
                         if (floatingDock)
-                            setMargins((14 * dp).toInt(), (4 * dp).toInt(), (14 * dp).toInt(), (10 * dp).toInt())
+                            setMargins((14 * dp).toInt(), (4 * dp).toInt(), (14 * dp).toInt(), baseBottomMargin)
+                        // The slot grows by the offset, but this equal negative margin keeps the row's total
+                        // contribution unchanged. Workspace measurement and icon positions therefore stay fixed.
+                        bottomMargin = baseBottomMargin - offsetPx
                     },
                 )
             } else {
@@ -2349,13 +2354,23 @@ class MainActivity : VulcanActivity() {
 }
 
 /**
- * A fixed-height layout slot for the dock. Its child is physically laid out [offsetY] pixels lower while the slot keeps
- * the original measured height. The overflow remains drawable and touchable, without stealing height from the workspace.
+ * The dock's own row. FrameLayout includes the child's top margin in its measured height, so a lower dock remains
+ * inside its touch bounds. Its negative bottom margin cancels that added height in the parent LinearLayout, preserving
+ * the exact space previously allocated to the dock and leaving the workspace grid unchanged.
  */
-private class DockPositionSlot(context: Context) : FrameLayout(context) {
+private class DockPositionSlot(context: Context, private val baseBottomMargin: Int) : FrameLayout(context) {
     var offsetY: Int = 0
         set(value) {
             field = value.coerceAtLeast(0)
+            val child = getChildAt(0)
+            (child?.layoutParams as? FrameLayout.LayoutParams)?.let {
+                it.topMargin = field
+                child.layoutParams = it
+            }
+            (layoutParams as? LinearLayout.LayoutParams)?.let {
+                it.bottomMargin = baseBottomMargin - field
+                layoutParams = it
+            }
             requestLayout()
             invalidate()
         }
@@ -2363,21 +2378,6 @@ private class DockPositionSlot(context: Context) : FrameLayout(context) {
     init {
         clipChildren = false
         clipToPadding = false
-    }
-
-    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
-        if (childCount == 0) return
-        val child = getChildAt(0)
-        val lp = child.layoutParams as FrameLayout.LayoutParams
-        val childLeft = paddingLeft + lp.leftMargin
-        val childTop = paddingTop + lp.topMargin + offsetY
-        child.layout(childLeft, childTop, childLeft + child.measuredWidth, childTop + child.measuredHeight)
-    }
-
-    // The child extends below the slot; expose that lower strip to the parent touch dispatcher too.
-    override fun getHitRect(outRect: Rect) {
-        super.getHitRect(outRect)
-        outRect.bottom += offsetY
     }
 }
 

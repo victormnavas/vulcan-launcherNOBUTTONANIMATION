@@ -569,8 +569,8 @@ val LOOKS =
             "dockPosition",
             R.string.set_dock_position,
             "0",
-            range(-32, 33),
-            shown = range(-32, 33).map { value -> if (value.toInt() > 0) "+$value dp" else "$value dp" },
+            range(-32, 32),
+            shown = range(-32, 32).map { value -> if (value.toInt() > 0) "+$value dp" else "$value dp" },
         ),
         Choice(
             DOCK_GROUP,

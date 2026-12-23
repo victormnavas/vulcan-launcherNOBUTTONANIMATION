@@ -265,7 +265,7 @@ class MainActivity : VulcanActivity() {
     lateinit var dockBox: LinearLayout
         private set
 
-    /** The dock's measured slot stays fixed; only its child is laid lower, without resizing the workspace. */
+    /** The dock slot grows by the offset, which its negative bottom margin cancels in the workspace layout. */
     private var dockPositionSlot: DockPositionSlot? = null
 
     /** Apply a preview change to the live dock using layout coordinates, not a visual translation. */
